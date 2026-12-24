@@ -72,6 +72,16 @@ window.hatchWidget = {
 .hl{color:#d98e00;font-weight:1000}
 .intro{text-align:center;font-size:18px;line-height:1.75;font-weight:1000;color:#d98e00;padding:6px 4px 2px}
 .small{text-align:center;color:#d98e00;font-size:13px;font-weight:900;margin-top:12px;line-height:1.65}
+#app.answered .card{padding:14px 16px}
+#app.answered .mascot svg{width:50px;height:50px}
+#app.answered .qmeta{display:none}
+#app.answered .sentence{font-size:20px;margin:4px 0 10px}
+#app.answered .options{gap:8px}
+#app.answered .opt{min-height:46px;padding:10px 14px}
+#app.answered .feedback{margin-top:10px;padding:9px 11px;font-size:14px;line-height:1.45}
+#app.answered .failbig{font-size:26px}
+#app.answered .mainbtn{margin-top:10px;padding:13px;min-height:52px}
+#app.answered .progress{margin:6px 0}
 #app.compact .mascot svg{width:58px;height:58px}
 #app.compact .title{font-size:23px}
 #app.compact .subtitle{margin:4px 0 10px;font-size:14px}
@@ -363,6 +373,7 @@ function answer(i){
   setState({screen:"quiz",q:state.q,passed:state.passed,picked:i,picks:state.picks,cert:cert,used:state.used});
   if(firstFail) setTimeout(function(){playFirstFail(false);},1250);
  }
+ setTimeout(function(){const b=document.querySelector("#app .mainbtn"); if(b) b.scrollIntoView({block:"nearest",behavior:"smooth"});},60);
 }
 function nextQ(){
  setState({screen:"quiz",q:state.q+1,passed:state.passed,picked:-1,picks:state.picks,cert:state.cert,used:state.used});
@@ -391,8 +402,9 @@ function fireworks(){
 }
 function render(){
  const app=document.getElementById("app");
- const compact=(state.screen==="result"||state.screen==="fail");
- app.className=compact?"compact":"";
+ const answeredQuiz=(state.screen==="quiz"&&state.picked>=0);
+ const compact=(state.screen==="result"||state.screen==="fail"||answeredQuiz);
+ app.className=(compact?"compact ":"")+(answeredQuiz?"answered":"");
  const tw=document.querySelector(".titlewrap"); if(tw) tw.style.display=compact?"none":"";
  const wr=document.querySelector(".wrap"); if(wr){wr.style.paddingTop=compact?"48px":"64px";wr.style.paddingBottom=compact?"40px":"96px";}
  const wrap=document.getElementById("wrap");
