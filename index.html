@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>你的英语水平能过几级？</title>
-<style>html,body{margin:0;padding:0;background:#7db9e8}.wrap{border-radius:0!important;min-height:100dvh!important;box-sizing:border-box}</style>
+<style>
+/* standalone-layout-v2 */
+html,body{margin:0;padding:0}
+body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;background:linear-gradient(160deg,#a8e6ff,#e8fbff 55%,#fff3b0)}
+.wrap{width:min(430px,100%)!important;min-height:auto!important;border-radius:26px!important;padding:30px 16px 22px!important;box-sizing:border-box;box-shadow:0 18px 44px rgba(36,52,71,.22)}
+#app{flex:none!important}
+.titlewrap .title{font-size:clamp(36px,10vw,48px)!important}
+</style>
 <script>
 window.hatchWidget = {
   getState: function(d){ try{ var s = localStorage.getItem("english-level-game-state"); return s ? JSON.parse(s) : d; }catch(e){ return d; } },
