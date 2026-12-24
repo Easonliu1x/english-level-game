@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>你的英语水平能过几级？</title>
 <style>html,body{margin:0;padding:0;background:#7db9e8}.wrap{border-radius:0!important;min-height:100dvh!important;box-sizing:border-box}</style>
+<script>
+window.hatchWidget = {
+  getState: function(d){ try{ var s = localStorage.getItem("english-level-game-state"); return s ? JSON.parse(s) : d; }catch(e){ return d; } },
+  setState: function(s){ try{ localStorage.setItem("english-level-game-state", JSON.stringify(s)); }catch(e){} }
+};
+</script>
 </head>
 <body>
 <style>
