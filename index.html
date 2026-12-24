@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你的英语水平能过几级？</title>
+<style>html,body{margin:0;padding:0;background:#7db9e8}.wrap{border-radius:0!important;min-height:100dvh!important;box-sizing:border-box}</style>
+</head>
+<body>
+<style>
+*{box-sizing:border-box}
+.wrap{position:relative;overflow:hidden;border-radius:26px;padding:64px 16px 96px;min-height:min(178vw,760px);display:flex;flex-direction:column;font-family:"Baloo 2","Comic Sans MS","Chalkboard SE","PingFang SC","Microsoft YaHei",sans-serif;color:#243447;background:linear-gradient(160deg,#8ee3ff,#c9f7d4 55%,#fff3b0);transition:background .5s}
+#app{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
+.cloud{position:absolute;background:rgba(255,255,255,.75);border-radius:999px;filter:blur(1px)}
+.c1{width:130px;height:38px;left:-35px;top:118px}.c2{width:170px;height:44px;right:-55px;top:176px}.c3{width:110px;height:32px;left:12px;bottom:26px}
+.titlewrap{position:relative;margin:0 0 16px;padding:6px 30px 2px;z-index:2}
+.title{position:relative;text-align:center;font-size:clamp(40px,11.5vw,62px);line-height:1.1;font-weight:1000;letter-spacing:1px;color:#fff;transform:rotate(-1.2deg);-webkit-text-stroke:2px #243447;text-shadow:3px 3px 0 #ff7bac,-2px 3px 0 #3aa7ff,0 7px 0 rgba(36,52,71,.18);z-index:2}
+.title span{color:#ffe45e;font-size:1.14em}
+.bunny{position:absolute;z-index:3;filter:drop-shadow(0 4px 4px rgba(36,52,71,.18));animation:bob 2.4s ease-in-out infinite alternate}
+.b1{width:72px;left:-8px;top:-4px;transform:rotate(-9deg)}
+.b2{width:78px;right:-10px;top:2px;transform:rotate(9deg);animation-delay:.5s}
+.b3{width:52px;right:34px;bottom:-16px;transform:rotate(-6deg);animation-delay:1s}
+@keyframes bob{from{margin-top:0}to{margin-top:-6px}}
+.star{position:absolute;z-index:1;opacity:.9}
+.s1{width:22px;left:64px;top:2px}.s2{width:17px;right:70px;top:8px}.s3{width:15px;left:52px;bottom:4px}
+.card{position:relative;width:100%;max-width:560px;margin:0 auto;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);border:3px solid rgba(255,255,255,.9);border-radius:24px;padding:18px 16px;box-shadow:0 14px 30px rgba(36,52,71,.20);z-index:2}
+.card.bounce{animation:bounce .55s ease}.card.shake{animation:shake .45s ease}
+@keyframes bounce{0%{transform:translateY(0)}35%{transform:translateY(-10px) scale(1.015)}70%{transform:translateY(3px)}100%{transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.badge{display:inline-block;padding:6px 12px;border-radius:999px;background:#243447;color:#fff;font-weight:1000;font-size:14px;box-shadow:0 4px 0 rgba(36,52,71,.25)}
+.unlocked{font-weight:1000;color:#ff5d8f;font-size:15px}
+.progress{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:4px 0 16px}
+.seg{height:10px;border-radius:99px;background:rgba(36,52,71,.14)}
+.seg.done{background:linear-gradient(90deg,#37d67a,#ffe45e)}
+.seg.now{background:#ff7bac;animation:pulse 1s infinite alternate}
+.seg.fail{background:#e63946}
+@keyframes pulse{from{opacity:.55}to{opacity:1}}
+.mascot{display:flex;justify-content:center;margin:-2px 0 4px}
+.mascot svg{width:92px;height:82px;overflow:visible}
+.qmeta{text-align:center;color:var(--hatch-widget-muted);font-weight:800;font-size:13px;margin-bottom:8px}
+.sentence{text-align:center;font-size:clamp(22px,5.6vw,31px);line-height:1.45;font-weight:1000;margin:8px 0 18px;word-break:break-word}
+.blank{display:inline-block;min-width:86px;padding:0 10px;border-bottom:5px dotted #ff7bac;color:#ff5d8f;border-radius:8px;background:rgba(255,123,172,.12)}
+.blank.good{color:#12994f;border-color:#37d67a;background:rgba(55,214,122,.14)}
+.blank.bad{color:#e63946;border-color:#e63946;background:rgba(230,57,70,.12)}
+.options{display:grid;gap:11px}
+.opt{width:100%;min-height:58px;border:3px solid var(--hatch-widget-border);background:var(--hatch-widget-surface-muted);color:var(--hatch-widget-text);border-radius:18px;padding:14px 15px;text-align:left;font:inherit;font-size:19px;font-weight:1000;cursor:pointer;box-shadow:0 5px 0 rgba(36,52,71,.14);transition:transform .12s,background .2s;word-break:break-word}
+.opt:hover{transform:translateY(-2px) rotate(-.3deg)}
+.opt:disabled{cursor:default;opacity:1}
+.letter{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3aa7ff;color:#fff;margin-right:10px;font-size:16px;vertical-align:-3px}
+.opt.correct{background:#d9ffe5;border-color:#37d67a;color:#0d6e3a}
+.opt.wrong{background:#ffe1e4;border-color:#e63946;color:#9d1c28}
+.feedback{margin-top:15px;border-radius:16px;padding:12px 14px;font-weight:900;line-height:1.55;text-align:center}
+.feedback.good{background:#e4fff0;color:#0d6e3a}.feedback.bad{background:#fff0f1;color:#9d1c28}
+.failbig{font-size:clamp(28px,8vw,38px);line-height:1.2;font-weight:1000;color:#e63946;letter-spacing:1px;margin:2px 0 6px;text-shadow:2px 2px 0 #ffd166}
+.mainbtn{display:block;width:100%;min-height:58px;margin-top:16px;border:0;border-radius:999px;padding:15px 18px;background:linear-gradient(90deg,#ff7bac,#ffb340);color:#fff;font:inherit;font-size:20px;font-weight:1000;cursor:pointer;box-shadow:0 7px 0 #d94f7d;transition:transform .12s}
+.mainbtn:hover{transform:translateY(-2px) scale(1.01)}.mainbtn:active{transform:translateY(4px);box-shadow:0 3px 0 #d94f7d}
+.secondbtn{display:block;width:100%;margin-top:12px;border:3px solid #3aa7ff;border-radius:999px;padding:12px 18px;background:rgba(255,255,255,.85);color:#1673c9;font:inherit;font-size:17px;font-weight:1000;cursor:pointer}
+.hl{color:#d98e00;font-weight:1000}
+.intro{text-align:center;font-size:18px;line-height:1.75;font-weight:1000;color:#d98e00;padding:6px 4px 2px}
+.small{text-align:center;color:#d98e00;font-size:13px;font-weight:900;margin-top:12px;line-height:1.65}
+#app.compact .mascot svg{width:58px;height:58px}
+#app.compact .title{font-size:23px}
+#app.compact .subtitle{margin:4px 0 10px;font-size:14px}
+#app.compact .cert{padding:13px 16px}
+#app.compact .cert-top{margin-bottom:6px}
+#app.compact .cert-level{font-size:clamp(30px,9vw,40px)}
+#app.compact .cert-title{font-size:18px;margin-top:4px}
+#app.compact .cert-body{font-size:14px;line-height:1.6;margin-top:7px}
+#app.compact .cert-foot{margin-top:9px}
+#app.compact .stamp{width:70px;height:70px}
+#app.compact .mainbtn{margin-top:10px;padding:13px;min-height:52px}
+#app.compact .subbtn{padding:11px}
+#app.compact .btnrow{margin-top:10px}
+.bgmbtn{position:absolute;top:14px;left:14px;margin:0;border:2px solid rgba(255,255,255,.95);border-radius:999px;padding:7px 13px;background:rgba(36,52,71,.82);color:#ffd400;font:inherit;font-size:12px;font-weight:1000;cursor:pointer;position:relative;z-index:2;box-shadow:0 4px 0 rgba(36,52,71,.25)}
+.certificate{position:relative;background:linear-gradient(165deg,#fffdf2,#fff6d8);color:#4a3520;border:4px solid #d9a441;outline:3px dashed rgba(217,164,65,.55);outline-offset:-12px;border-radius:14px;padding:26px 20px 22px;text-align:center;box-shadow:0 16px 34px rgba(74,53,32,.25);overflow:hidden;z-index:2}
+.certificate:before,.certificate:after{content:"";position:absolute;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#ffe45e,#ffb340);opacity:.45}
+.certificate:before{left:-34px;top:-34px}.certificate:after{right:-34px;bottom:-34px}
+.cert-kicker{font-size:14px;font-weight:1000;letter-spacing:5px;color:#b07d2b}
+.cert-title{font-size:clamp(27px,7vw,38px);font-weight:1000;color:#7a4d12;margin:6px 0 4px;text-shadow:2px 2px 0 #ffe9a8}
+.cert-body{font-size:16px;line-height:1.75;font-weight:800;color:#6b4c22;margin-top:10px}
+.cert-level{font-size:clamp(34px,9vw,52px);line-height:1.15;font-weight:1000;color:#e63946;margin:10px 0 2px;text-shadow:3px 3px 0 #ffd166;word-break:break-word}
+.cert-sub{display:inline-block;padding:5px 14px;border-radius:999px;background:#243447;color:#fff;font-weight:1000;font-size:14px}
+.cert-comment{font-size:17px;line-height:1.7;font-weight:900;color:#5b4020;margin:14px 4px 4px}
+.cert-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px;text-align:left;font-size:13px;font-weight:800;color:#8a6a35;line-height:1.6}
+.stamp{flex:0 0 auto;width:104px;height:104px;border:4px solid rgba(214,40,57,.82);border-radius:50%;color:rgba(214,40,57,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);background:rgba(214,40,57,.05);mix-blend-mode:multiply}
+.stamp svg{width:52px;height:44px}
+.stamp span{font-size:13px;font-weight:1000;letter-spacing:2px;margin-top:1px}
+.confetti{position:absolute;top:-12px;width:9px;height:15px;border-radius:3px;animation:fall 1.3s ease-in forwards;z-index:6}
+@keyframes fall{to{transform:translateY(620px) rotate(720deg);opacity:0}}
+.firework{position:absolute;width:7px;height:7px;border-radius:50%;z-index:6;pointer-events:none;animation:explode 1.25s ease-out forwards}
+@keyframes explode{0%{transform:rotate(var(--a)) translateY(0) scale(1);opacity:1}100%{transform:rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(.25);opacity:0}}
+</style>
+<div class="wrap" id="wrap">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="titlewrap">
+    <svg class="star s1" viewBox="0 0 24 24"><path d="M12 1l2.6 7.2L22 9l-5.6 4.8L18 21l-6-4-6 4 1.6-7.2L2 9l7.4-.8z" fill="#ffd166" stroke="#243447" stroke-width="1.4"/></svg>
+    <svg class="star s2" viewBox="0 0 24 24"><path d="M12 1l2.6 7.2L22 9l-5.6 4.8L18 21l-6-4-6 4 1.6-7.2L2 9l7.4-.8z" fill="#ff7bac" stroke="#243447" stroke-width="1.4"/></svg>
+    <svg class="star s3" viewBox="0 0 24 24"><path d="M12 1l2.6 7.2L22 9l-5.6 4.8L18 21l-6-4-6 4 1.6-7.2L2 9l7.4-.8z" fill="#37d67a" stroke="#243447" stroke-width="1.4"/></svg>
+    <svg class="bunny b1" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="34" cy="20" rx="9" ry="20" fill="#fff" stroke="#243447" stroke-width="3" transform="rotate(-12 34 20)"/><ellipse cx="66" cy="20" rx="9" ry="20" fill="#fff" stroke="#243447" stroke-width="3" transform="rotate(12 66 20)"/><ellipse cx="34" cy="22" rx="4" ry="12" fill="#ffb6c9" transform="rotate(-12 34 22)"/><ellipse cx="66" cy="22" rx="4" ry="12" fill="#ffb6c9" transform="rotate(12 66 22)"/><circle cx="50" cy="54" r="29" fill="#fff" stroke="#243447" stroke-width="3"/><circle cx="31" cy="58" r="6" fill="#ffc2d1"/><circle cx="69" cy="58" r="6" fill="#ffc2d1"/><path d="M35 47 Q39 42 43 47 M57 47 Q61 42 65 47" fill="none" stroke="#243447" stroke-width="3.5" stroke-linecap="round"/><path d="M42 58 Q50 66 58 58" fill="none" stroke="#243447" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <svg class="bunny b2" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="34" cy="20" rx="9" ry="20" fill="#fff" stroke="#243447" stroke-width="3" transform="rotate(-8 34 20)"/><ellipse cx="66" cy="20" rx="9" ry="20" fill="#fff" stroke="#243447" stroke-width="3" transform="rotate(16 66 20)"/><ellipse cx="34" cy="22" rx="4" ry="12" fill="#ffb6c9" transform="rotate(-8 34 22)"/><ellipse cx="66" cy="22" rx="4" ry="12" fill="#ffb6c9" transform="rotate(16 66 22)"/><circle cx="50" cy="54" r="29" fill="#fff" stroke="#243447" stroke-width="3"/><circle cx="31" cy="58" r="6" fill="#ffc2d1"/><circle cx="69" cy="58" r="6" fill="#ffc2d1"/><path d="M39 45 L39 49 M57 47 Q61 42 65 47" fill="none" stroke="#243447" stroke-width="3.5" stroke-linecap="round"/><path d="M43 59 Q50 65 57 59" fill="none" stroke="#243447" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <svg class="bunny b3" viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="34" cy="20" rx="9" ry="20" fill="#fff" stroke="#243447" stroke-width="3" transform="rotate(-14 34 20)"/><ellipse cx="66" cy="20" rx="9" ry="20" fill="#fff" stroke="#243447" stroke-width="3" transform="rotate(8 66 20)"/><ellipse cx="34" cy="22" rx="4" ry="12" fill="#ffb6c9" transform="rotate(-14 34 22)"/><ellipse cx="66" cy="22" rx="4" ry="12" fill="#ffb6c9" transform="rotate(8 66 22)"/><circle cx="50" cy="54" r="29" fill="#fff" stroke="#243447" stroke-width="3"/><circle cx="31" cy="58" r="6" fill="#ffc2d1"/><circle cx="69" cy="58" r="6" fill="#ffc2d1"/><path d="M39 45 L39 49 M61 45 L61 49" fill="none" stroke="#243447" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="#ff7bac"/></svg>
+    <div class="title">你的英语水平<br><span>能过几级？</span></div>
+  </div>
+  <div id="app"></div>
+  <button class="bgmbtn" id="bgmBtn" onclick="toggleBgm()">背景音乐：关</button>
+</div>
+<script>
+const LEVELS=[
+["ABCD级","英语最垫底","linear-gradient(160deg,#a8e6ff,#e8fbff 55%,#fff3b0)","字母歌唱得很稳，英语大门刚摸到门把手。","哎呀，字母们都还没认全呢。恭喜你，荣获 ABCD 级，英语大门还在找钥匙。",0.94,0.98],
+["早教级","颜色动物小达人","linear-gradient(160deg,#8ee3ff,#c9f7d4 55%,#fff3b0)","颜色和动物全拿捏，幼儿园老师看了都点头。","不错，颜色和动物认得挺溜。早教级认证，幼儿园老师为你鼓掌。",0.96,0.99],
+["学前级","能介绍自己啦","linear-gradient(160deg,#7be0c3,#d8ffd2 55%,#ffeeb0)","已经能自己介绍自己了，这一步很了不起。","可以啊，已经能介绍自己了。学前级认证，书包可以背起来了。",0.98,1.0],
+["小学级","日常句子稳稳的","linear-gradient(160deg,#6fd3ff,#b8f1cc 55%,#ffe29a)","日常句子稳稳的，红领巾在风中飘。","稳住啦，日常句子没问题。小学级认证，红领巾飘起来。",1.0,1.0],
+["初中级","语法开始上强度","linear-gradient(160deg,#62b6ff,#a8e6ff 55%,#d9f99d)","中考卷子看了你一眼，决定放你过去。","有点东西，语法关也闯过去了。初中级认证，中考卷子放你一马。",1.02,1.01],
+["高中级","从句玩出花","linear-gradient(160deg,#7c8cff,#a8e6ff 55%,#fbcfe8)","语法开始玩花活，你居然全接得住。","哇，高中级。从句和虚拟语气都拿下了，这已经不是普通水平了。",1.04,1.02],
+["四六级","听力阅读老手","linear-gradient(160deg,#9b7bff,#c4b5fd 55%,#fde68a)","听力和阅读的苦，你是真吃明白了。","厉害了，四六级认证。听力和阅读的苦，你是真吃明白了。",1.06,1.02],
+["专八级","英专生坐直了","linear-gradient(160deg,#c084fc,#f9a8d4 55%,#fde68a)","这词汇量，英专生都要坐直了。","哇，专八级。这词汇量，英专生都要坐直了。",1.08,1.03],
+["专家级","自带学术气场","linear-gradient(160deg,#fb7185,#fda4af 55%,#fde68a)","你一开口，空气里都有学术会议的味道。","我的天，专家级。你一开口，整个学术会议都安静了。",1.1,1.03],
+["牛津词典级","词典本人来了","linear-gradient(160deg,#f59e0b,#fde68a 45%,#fff7cc)","词典合上书说：要不你来当编者吧。","哦——！牛津词典级！词典本人来了！全体起立，礼花放起来！",1.12,1.02]
+];
+const BANK=[
+["A, B, C, ___ .|D|E|F|0|字母顺序是 A、B、C、D。","Apple starts with the letter ___ .|B|A|C|1|apple 以字母 A 开头。","The letter B comes after ___ .|C|D|A|2|A 后面就是 B。","Cat starts with the letter ___ .|K|S|C|2|cat 以字母 C 开头。","D, E, F, ___ .|H|G|I|1|字母顺序是 D、E、F、G。","Egg starts with the letter ___ .|A|G|E|2|egg 以字母 E 开头。","Dog ends with the letter ___ .|G|D|O|0|dog 以字母 G 结尾。","M, N, O, ___ .|Q|P|R|1|字母顺序是 M、N、O、P。","Fish starts with the letter ___ .|P|H|F|2|fish 以字母 F 开头。","Zoo starts with the letter ___ .|Z|S|C|0|zoo 以字母 Z 开头。"],
+["The sun is ___ .|blue|yellow|black|1|yellow 是黄色。","A frog is usually ___ .|red|purple|green|2|green 是绿色。","The cat says ___ .|meow|woof|moo|0|猫叫是 meow。","A dog says ___ .|quack|woof|meow|1|狗叫是 woof。","I see a red ___ .|banana|grape|apple|2|red apple 是红苹果。","The sky is ___ .|blue|green|orange|0|blue 是蓝色。","A cow says ___ .|oink|moo|meow|1|牛叫是 moo。","Snow is ___ .|black|red|white|2|white 是白色。","A duck says ___ .|quack|moo|woof|0|鸭叫是 quack。","I have two ___ .|nose|eyes|mouth|1|two eyes 是两只眼睛。"],
+["I ___ happy.|is|am|are|1|I 后面用 am。","She ___ my sister.|is|am|are|0|She 后面用 is。","We ___ friends.|is|am|are|2|We 后面用 are。","This is ___ apple.|a|an|two|1|apple 以元音音素开头，用 an。","I can ___ .|swims|swimming|swim|2|can 后面用动词原形 swim。","He ___ a ball.|has|have|are|0|He 后面用 has。","The cat is hiding ___ the box, so we cannot see it.|on top of|inside|next to|1|inside 是在里面。","They ___ playing outside.|is|am|are|2|They 后面用 are。","I like ___ .|milks|milk|a milk|1|milk 是不可数名词。","___ is your name?|Who|Where|What|2|问名字用 What。"],
+["He ___ to school every day.|go|goes|going|1|He 后面动词加 es。","There are three ___ in the room.|child|childs|children|2|child 的复数是 children。","She is taller ___ her brother.|than|then|to|0|比较级后面用 than。","I ___ TV last night.|watch|watched|watches|1|last night 用过去式 watched。","The cat is ___ than the dog.|smallest|more small|smaller|2|比较级是 smaller。","We have English ___ Monday.|on|in|at|0|星期几前面用 on。","He can run very ___ .|fastly|fast|faster|1|very fast 是跑得很快。","This book is ___ than that one.|most interesting|interestinger|more interesting|2|长形容词比较级用 more。","She ___ her homework yesterday.|finished|finish|finishes|0|yesterday 用过去式 finished。","How ___ apples do you want?|much|many|long|1|apples 可数，用 many。"],
+["I have lived here ___ 2020.|for|since|at|1|since 后面接时间点。","If it rains tomorrow, we ___ at home instead of going hiking.|stayed|have stayed|will stay|2|明天发生，用 will stay。","The movie was so ___ that we laughed a lot.|funny|boring|sad|0|funny 是有趣的。","He is interested ___ science.|on|in|at|1|be interested in 是对……感兴趣。","The bridge ___ in 1998.|builds|is build|was built|2|桥是被建的，用被动语态。","You ___ smoke here. It is not allowed.|must not|need not|do not have to|0|must not 表示禁止。","She asked me where I ___ .|live|lived|lives|1|转述过去的话，用 lived。","The more you practice, the ___ you become.|best|good|better|2|the more... the better... 是固定结构。","I look forward ___ you soon.|to seeing|see|to see|0|look forward to doing 是固定搭配。","Neither Tom nor his friends ___ in the classroom now.|is|are|am|1|就近原则，看 friends，用 are。"],
+["Had I known earlier, I ___ you.|will help|would have helped|help|1|与过去相反的虚拟语气。","The book ___ cover is red belongs to me.|which|who|whose|2|whose cover 是书的封面。","Not until he arrived ___ the meeting begin.|did|does|do|0|Not until 开头要倒装。","She speaks English as if she ___ a native speaker.|are|were|be|1|as if 后面常用虚拟语气 were。","The project, ___ last year, is now complete.|launching|to launch|launched|2|项目是被启动的，用 launched。","It is high time we ___ action.|took|take|taking|0|It is high time 后面用过去式。","___ the bad weather, we will go hiking.|Although|Despite|Because|1|Despite 后面接名词短语。","He denied ___ the money.|to take|take|taking|2|deny 后面接动名词。","The harder the problem is, ___ likely we are to solve it quickly.|the less|less|the least|0|the harder... the less... 是对应结构。","She is one of the students who ___ passed the exam.|has|have|having|1|who 指 students，用 have。"],
+["The results are ___ with previous studies.|insistent|consistent|resistant|1|consistent with 是一致的。","He was ___ to admit his mistake.|reluctantly|reluctance|reluctant|2|be reluctant to do 是不情愿做。","The company plans to ___ a new system next month.|implement|imitate|impede|0|implement 是实施。","The evidence is ___ to support the claim.|efficient|sufficient|proficient|1|sufficient 是足够的。","Regular exercise can ___ the risk of heart disease.|decline|refuse|reduce|2|reduce the risk 是降低风险。","The two theories are ___ different.|fundamentally|fundamental|foundation|0|fundamentally 是根本地。","She gave a ___ explanation, leaving no details out.|compressed|comprehensive|compulsory|1|comprehensive 是全面的。","The price ___ according to demand.|fluctuate|fluctuation|fluctuates|2|price 是单数，用 fluctuates。","He is ___ of handling complex tasks.|capable|able|likely|0|be capable of 是有能力做。","The committee reached a ___ after long discussion.|census|consensus|conscience|1|consensus 是共识。"],
+["His argument was so ___ that nobody could refute it.|cogitate|cogent|cogency|1|cogent 是有说服力的。","The novel explores the ___ nature of fame.|epidemic|epic|ephemeral|2|ephemeral 是短暂的。","She has a ___ for detail.|penchant|penance|peninsula|0|have a penchant for 是特别喜欢。","The speech was full of ___ remarks that offended many.|disparate|disparaging|desperate|1|disparaging 是贬损的。","He was ___ by the unexpected news, unable to speak.|stunning|stun|stunned|2|stunned 是震惊得说不出话。","The two ideas are not ___ ; in fact, they complement each other.|incompatible|incomparable|incomplete|0|incompatible 是不相容的。","Her voice was almost ___ , barely above a whisper.|audible|inaudible|auditory|1|inaudible 是听不见的。","He gave a ___ nod of approval.|tactile|taciturn|tacit|2|tacit approval 是默许。","The city is ___ with tourists in summer.|teeming|teaming|taming|0|teeming with 是充满。","She spoke with ___ , choosing every word carefully.|precise|precision|precisely|1|with precision 是精准地。"],
+["The report was deliberately ___ to hide the truth.|obfuscate|obfuscated|obfuscation|1|obfuscated 是被故意弄得晦涩。","His ___ attitude made negotiation impossible.|recalcitrate|recalcitrance|recalcitrant|2|recalcitrant 是顽固不服从的。","Despite setbacks, she remained ___ .|sanguine|sanguinary|sanguineous|0|sanguine 是乐观的。","The ___ of life taught him humility.|vicinity|vicissitudes|viciousness|1|vicissitudes of life 是人生的起伏。","He is known for his ___ wit, always quick and sharp.|morbid|mordent|mordant|2|mordant wit 是尖刻的机智。","The proposal was met with ___ opposition.|vehement|vehemence|vehemently|0|vehement opposition 是强烈反对。","She has an ___ memory for faces.|unwieldy|uncanny|unearthly|1|uncanny memory 是惊人的记忆力。","His writing is ___ , using very few words.|lacuna|lachrymose|laconic|2|laconic 是简洁的。","The old house had a ___ charm.|rustic|rusted|rustling|0|rustic charm 是质朴的魅力。","He tried to ___ the angry crowd with promises.|placard|placate|placenta|1|placate 是安抚。"],
+["The pleasant smell after rain is called ___ .|apricity|petrichor|psithurism|1|petrichor 是雨后泥土的清香。","The warmth of the sun in winter is called ___ .|petrichor|borborygmus|apricity|2|apricity 是冬日阳光的温暖。","The sound of wind in the trees is called ___ .|psithurism|apricity|defenestration|0|psithurism 是风吹树叶声。","A rumbling sound from the stomach is called ___ .|petrichor|borborygmus|sesquipedalian|1|borborygmus 是肚子咕噜声。","Throwing someone out of a window is called ___ .|ultracrepidarian|apricity|defenestration|2|defenestration 是把人扔出窗外。","A person who loves using long words is a ___ .|sesquipedalian|petrichor|borborygmus|0|sesquipedalian 是爱用长词的人。","Someone who gives opinions beyond their knowledge is an ___ .|defenestration|ultracrepidarian|apricity|1|ultracrepidarian 是不懂装懂乱评论的人。","The dot over the letter i is called a ___ .|tattle|title|tittle|2|tittle 是字母 i 上面的点。","A word that sounds like what it means, such as buzz, is ___ .|onomatopoeia|onomastics|onomancy|0|onomatopoeia 是拟声词。","The fear of long words is called ___ .|arachnophobia|hippopotomonstrosesquippedaliophobia|claustrophobia|1|这个词本身就长得吓人。"]
+];
+const EXTRA=[
+["H, I, J, ___ .|L|K|M|1|字母顺序是 H、I、J、K。","Book starts with the letter ___ .|D|B|P|1|book 以字母 B 开头。","Sun starts with the letter ___ .|S|Z|C|0|sun 以字母 S 开头。","P, Q, R, ___ .|T|S|U|1|字母顺序是 P、Q、R、S。","Hand ends with the letter ___ .|N|D|H|1|hand 以字母 D 结尾。","T, U, V, ___ .|X|W|Y|1|字母顺序是 T、U、V、W。","King starts with the letter ___ .|G|K|C|1|king 以字母 K 开头。","W, X, Y, ___ .|Z|A|B|0|字母顺序是 W、X、Y、Z。","Milk starts with the letter ___ .|N|M|W|1|milk 以字母 M 开头。","E, F, G, ___ .|I|H|J|1|字母顺序是 E、F、G、H。"],
+["A ripe banana is ___ .|green|yellow|blue|1|yellow 是黄色。","Grass is ___ .|green|pink|black|0|green 是绿色。","A pig says ___ .|moo|oink|meow|1|猪叫是 oink。","A bird can ___ .|swim|fly|bark|1|fly 是飞。","I drink ___ .|water|shoes|book|0|water 是水。","An apple is a ___ .|fruit|animal|car|0|fruit 是水果。","Fire is ___ .|cold|hot|wet|1|hot 是热的。","Ice is ___ .|hot|warm|cold|2|cold 是冷的。","A rabbit likes ___ .|carrots|fish|shoes|0|carrots 是胡萝卜。","A fish lives in ___ .|water|sky|tree|0|fish 生活在水里。"],
+["You ___ my friend.|is|am|are|2|You 后面用 are。","It ___ a dog.|is|am|are|0|It 后面用 is。","___ you like apples?|Do|Does|Is|0|You 前面用 Do 提问。","I have ___ book.|a|an|two|0|book 前面用 a。","She can ___ fast.|runs|run|running|1|can 后面用动词原形。","We ___ to school every day.|go|goes|going|0|We 后面用 go。","Look at the ___ .|picture|pictures|picturing|0|the 后面接单数名词 picture。","I ___ apples.|like|likes|liking|0|I 后面用 like。","He ___ TV every day.|watch|watches|watching|1|He 后面动词加 es。","Where ___ you from?|is|am|are|2|You 后面用 are。"],
+["She ___ her teeth every morning.|brush|brushes|brushing|1|She 后面动词加 es。","There ___ some milk in the fridge.|is|are|be|0|milk 不可数，用 is。","My birthday is ___ May.|on|in|at|1|月份前面用 in。","He is the ___ student in our class.|tall|taller|tallest|2|the 后面用最高级。","I bought ___ umbrella yesterday.|a|an|two|1|umbrella 以元音音素开头，用 an。","They ___ football yesterday.|play|played|plays|1|yesterday 用过去式。","She sings ___ .|beautiful|beautifully|beauty|1|修饰动词用副词。","How ___ is the bag? It is 50 yuan.|many|much|long|1|问价格用 how much。","The library is ___ the school and the park.|between|among|under|0|between 是在两者之间。","He ___ get up early every morning.|has to|have to|having to|0|He 后面用 has to。"],
+["I ___ my keys. I cannot find them.|lose|have lost|loses|1|have lost 表示已经丢了。","The teacher told us ___ late.|not to be|to not be|not be|0|tell somebody not to do 是固定结构。","She is afraid ___ dogs.|of|from|with|0|be afraid of 是害怕。","___ he was tired, he finished the work.|Although|Because|So|0|Although 表示虽然。","This is the city ___ I was born.|which|where|what|1|where 指地点。","He runs as ___ as his brother.|fast|faster|fastest|0|as...as 中间用原级。","I will call you when I ___ home.|get|gets|got|0|when 引导的时间状语从句用一般现在时。","The book is worth ___ .|read|reading|to read|1|be worth doing 是值得做。","He stopped ___ and had a rest.|work|working|to working|1|stop doing 是停止做某事。","By the time we arrived, the movie ___ .|starts|has started|had started|2|过去的过去用过去完成时。"],
+["___ from above, the city looks beautiful.|Seeing|Seen|To see|1|城市是被看的，用 Seen。","He insisted that she ___ present.|is|be|was|1|insist that 后面用虚拟语气 be。","No sooner had he left ___ it began to rain.|when|than|then|1|No sooner...than 是固定结构。","She is accustomed ___ up early.|to get|to getting|get|1|be accustomed to doing 是习惯于。","The reason ___ he was late was the traffic.|why|which|what|0|the reason why 是固定搭配。","___ his age, he did very well.|Considering|Considered|Consider|0|Considering his age 是考虑到他的年龄。","It was not until midnight ___ he returned.|when|that|which|1|not until 强调句用 that。","He would rather ___ at home.|stay|stays|staying|0|would rather 后面用动词原形。","The factory produces ___ cars as last year.|twice as many|twice many as|twice as much|0|cars 可数，用 twice as many。","Scarcely had she sat down ___ the phone rang.|than|when|then|1|Scarcely...when 是固定结构。"],
+["The new policy will ___ effect next month.|take|make|do|0|take effect 是生效。","He has a ___ for music.|talent|talented|talents|0|have a talent for 是有天赋。","The results ___ that the method works.|indicate|indicates|indicating|0|results 是复数，用 indicate。","She was ___ from the competition because of an injury.|excluded|included|concluded|0|excluded 是被排除。","The company is ___ to expand next year.|likely|like|alike|0|be likely to 是有可能。","He apologized ___ being late.|for|to|with|0|apologize for 是为……道歉。","The data was collected ___ a survey.|by means of|by no means|means|0|by means of 是通过。","Her speech had a profound ___ on the audience.|impact|affect|effected|0|have an impact on 是对……有影响。","Prices have risen ___ 10 percent.|by|with|to|0|rise by 是上涨了多少。","He is ___ to criticism.|sensitive|sensible|sentimental|0|sensitive to 是对……敏感。"],
+["His comments were ___ and to the point.|concise|concision|conciseness|0|concise 是简洁的。","She showed great ___ in the face of danger.|fortitude|fortress|fortune|0|fortitude 是坚韧勇敢。","The plan is ___ flawed.|fatal|fatally|fatality|1|fatally flawed 是有致命缺陷。","He was ___ for his generosity.|renowned|renown|renownedly|0|be renowned for 是以……闻名。","Her explanation was ___ , leaving us confused.|ambiguous|ambition|ambitious|0|ambiguous 是含糊不清的。","The medicine may ___ the symptoms.|alleviate|alleviates|alleviation|0|alleviate 是缓解。","He spoke in a ___ tone, full of contempt.|scornful|scorn|scornfully|0|scornful 是轻蔑的。","The evidence is purely ___ .|anecdotal|anecdote|anecdotally|0|anecdotal 是轶事性的。","She has a ___ memory and forgets nothing.|retentive|retention|retentively|0|retentive memory 是记性好。","His behavior was ___ , shocking everyone.|outrageous|outrage|outrageously|0|outrageous 是令人震惊的。"],
+["The theory was ___ by new evidence.|corroborated|corroborate|corroboration|0|corroborated 是被证实。","He gave a ___ account, omitting nothing.|exhaustive|exhausted|exhaustion|0|exhaustive 是详尽无遗的。","Her argument rests on a ___ assumption.|dubious|dubiously|dubiousness|0|dubious 是可疑的。","The policy had ___ consequences.|unintended|unintentional|unintention|0|unintended consequences 是意外后果。","He is known for his ___ approach, questioning everything.|skeptical|skeptic|skeptically|0|skeptical 是怀疑的。","The book is a ___ work in the field.|seminal|seminar|seminally|0|seminal 是开创性的。","She responded with ___ , refusing to be rushed.|equanimity|equanimous|equanimously|0|equanimity 是镇定。","His claim is ___ , supported by no evidence.|unsubstantiated|unsubstantiate|unsubstantiation|0|unsubstantiated 是未经证实的。","The two events are ___ related.|causally|causal|cause|0|causally related 是有因果关系。","He delivered the speech with remarkable ___ .|fluency|fluent|fluently|0|fluency 是流利。"],
+["The fear of spiders is called ___ .|arachnophobia|acrophobia|claustrophobia|0|arachnophobia 是蜘蛛恐惧症。","A word that reads the same forwards and backwards is a ___ .|palindrome|palace|palette|0|palindrome 是回文。","A person who collects books is a ___ .|bibliophile|bibliography|biologist|0|bibliophile 是爱书的人。","The fear of heights is called ___ .|acrophobia|arachnophobia|agoraphobia|0|acrophobia 是恐高症。","The study of words and their origins is called ___ .|etymology|entomology|ecology|0|etymology 是词源学。","A person who walks in their sleep is a ___ .|somnambulist|somnolent|somniferous|0|somnambulist 是梦游者。","The fear of enclosed spaces is called ___ .|claustrophobia|acrophobia|arachnophobia|0|claustrophobia 是幽闭恐惧症。","A long speech by one person is a ___ .|monologue|dialogue|prologue|0|monologue 是独白。","The study of insects is called ___ .|entomology|etymology|ethnology|0|entomology 是昆虫学。","A word formed from initial letters is an ___ .|acronym|antonym|synonym|0|acronym 是首字母缩略词。"]
+];
+EXTRA.forEach(function(arr,i){BANK[i]=BANK[i].concat(arr);});
+const defaults={screen:"start",q:0,passed:0,picked:-1,picks:[0,0,0,0,0,0,0,0,0,0],cert:1,used:[[],[],[],[],[],[],[],[],[],[]]};
+let state=window.hatchWidget.getState(defaults);
+let audioCtx=null,booLock=0;
+function setState(next){state=next;window.hatchWidget.setState(next);render();}
+window.addEventListener("hatch-widget-state",function(e){state=e.detail.state;render();});
+function mascot(mood){
+ const mouth=mood==="happy"?"M42 58 Q50 66 58 58":mood==="sad"?"M42 63 Q50 56 58 63":"M43 60 Q50 63 57 60";
+ const eyes=mood==="happy"?"M35 47 Q39 42 43 47 M57 47 Q61 42 65 47":"M39 45 L39 49 M61 45 L61 49";
+ return '<svg viewBox="0 0 100 86" aria-hidden="true"><ellipse cx="34" cy="20" rx="9" ry="20" fill="#fff" stroke="#243447" stroke-width="3" transform="rotate(-10 34 20)"/><ellipse cx="66" cy="20" rx="9" ry="20" fill="#fff" stroke="#243447" stroke-width="3" transform="rotate(10 66 20)"/><ellipse cx="34" cy="22" rx="4" ry="12" fill="#ffb6c9" transform="rotate(-10 34 22)"/><ellipse cx="66" cy="22" rx="4" ry="12" fill="#ffb6c9" transform="rotate(10 66 22)"/><circle cx="50" cy="54" r="29" fill="#fff" stroke="#243447" stroke-width="3"/><circle cx="31" cy="58" r="6" fill="#ffc2d1"/><circle cx="69" cy="58" r="6" fill="#ffc2d1"/><path d="'+eyes+'" fill="none" stroke="#243447" stroke-width="3.5" stroke-linecap="round"/><path d="'+mouth+'" fill="none" stroke="#243447" stroke-width="3.5" stroke-linecap="round"/></svg>';
+}
+function pawStamp(){
+ return '<div class="stamp"><svg viewBox="0 0 60 50" aria-hidden="true"><ellipse cx="30" cy="34" rx="15" ry="11" fill="rgba(214,40,57,.82)"/><ellipse cx="12" cy="20" rx="6" ry="9" fill="rgba(214,40,57,.82)" transform="rotate(-18 12 20)"/><ellipse cx="24" cy="12" rx="6" ry="10" fill="rgba(214,40,57,.82)" transform="rotate(-6 24 12)"/><ellipse cx="37" cy="12" rx="6" ry="10" fill="rgba(214,40,57,.82)" transform="rotate(6 37 12)"/><ellipse cx="49" cy="20" rx="6" ry="9" fill="rgba(214,40,57,.82)" transform="rotate(18 49 20)"/></svg><span>乖崽崽认证</span></div>';
+}
+function ensureAudio(){
+ try{
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended") audioCtx.resume();
+  return true;
+ }catch(e){return false;}
+}
+function noiseBurst(delay,dur,filterFreq,type,vol){
+ if(!ensureAudio()) return;
+ const t=audioCtx.currentTime+delay;
+ const len=Math.max(1,Math.floor(audioCtx.sampleRate*dur));
+ const buffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<len;i++) data[i]=(Math.random()*2-1)*(1-i/len);
+ const src=audioCtx.createBufferSource(); src.buffer=buffer;
+ const filter=audioCtx.createBiquadFilter(); filter.type=type; filter.frequency.value=filterFreq;
+ const g=audioCtx.createGain();
+ g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+ src.connect(filter); filter.connect(g); g.connect(audioCtx.destination); src.start(t);
+}
+function clickSound(){
+ if(!ensureAudio()) return;
+ const t=audioCtx.currentTime;
+ const o=audioCtx.createOscillator(); const g=audioCtx.createGain();
+ o.type="square";
+ o.frequency.setValueAtTime(740,t);
+ o.frequency.exponentialRampToValueAtTime(990,t+0.07);
+ g.gain.setValueAtTime(0.045,t);
+ g.gain.exponentialRampToValueAtTime(0.001,t+0.09);
+ o.connect(g); g.connect(audioCtx.destination);
+ o.start(t); o.stop(t+0.1);
+ noiseBurst(0,0.03,3500,"highpass",0.03);
+}
+document.addEventListener("click",function(e){
+ const btn=e.target.closest?e.target.closest("button"):null;
+ if(btn&&!btn.disabled) clickSound();
+},true);
+function applause(times){
+ for(let i=0;i<times;i++) noiseBurst(i*0.09+Math.random()*0.04,0.07,1800,"bandpass",0.12);
+}
+function soundGood(){applause(6);}
+function regretTone(freq,delay,dur){
+ if(!ensureAudio()) return;
+ const t=audioCtx.currentTime+delay;
+ const o=audioCtx.createOscillator(); const g=audioCtx.createGain(); const f=audioCtx.createBiquadFilter();
+ o.type="sawtooth";
+ o.frequency.setValueAtTime(freq,t);
+ o.frequency.exponentialRampToValueAtTime(freq*0.94,t+dur);
+ f.type="lowpass"; f.frequency.value=900;
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(0.065,t+0.03);
+ g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+ o.connect(f); f.connect(g); g.connect(audioCtx.destination);
+ o.start(t); o.stop(t+dur+0.02);
+}
+function soundBad(){
+ regretTone(466,0,0.22);
+ regretTone(440,0.2,0.22);
+ regretTone(415,0.4,0.22);
+ regretTone(392,0.6,0.6);
+}
+function crowdMurmur(){
+ noiseBurst(0,0.85,620,"bandpass",0.13);
+ noiseBurst(0.18,0.7,840,"bandpass",0.09);
+}
+function booHeckle(){
+ noiseBurst(0,1.2,520,"bandpass",0.20);
+ noiseBurst(0.12,1.0,760,"bandpass",0.14);
+ noiseBurst(0.3,0.85,430,"bandpass",0.12);
+ for(let i=0;i<10;i++) noiseBurst(0.15+i*0.11,0.06,1500,"bandpass",0.06);
+}
+function cheer(long){
+ noiseBurst(0,long?1.8:0.9,900,"bandpass",0.16);
+ noiseBurst(0.15,long?1.5:0.7,1300,"bandpass",0.12);
+ applause(long?18:9);
+}
+function fireworksSound(){
+ [0,0.45,0.95].forEach(function(d){
+  noiseBurst(d,0.55,420,"lowpass",0.28);
+  for(let i=0;i<7;i++) noiseBurst(d+0.18+i*0.09,0.05,3200,"highpass",0.08);
+ });
+}
+let bgmOn=false,bgmTimer=null,bgmStep=0,bgmNextTime=0,bgmGain=null;
+const BGM_MELODY=[72,76,79,76,81,79,76,74,76,79,84,79,81,79,76,74,72,76,79,76,81,79,76,74,76,74,72,74,72,0,67,0];
+const BGM_BASS=[48,55,57,53,48,55,57,53];
+function bgmNote(midi,time,dur,type,vol){
+ if(!midi||!ensureAudio()) return;
+ if(!bgmGain){bgmGain=audioCtx.createGain();bgmGain.gain.value=0.9;bgmGain.connect(audioCtx.destination);}
+ const o=audioCtx.createOscillator(); const g=audioCtx.createGain();
+ o.type=type; o.frequency.value=440*Math.pow(2,(midi-69)/12);
+ g.gain.setValueAtTime(vol,time);
+ g.gain.exponentialRampToValueAtTime(0.001,time+dur);
+ o.connect(g); g.connect(bgmGain); o.start(time); o.stop(time+dur+0.02);
+}
+function bgmHat(time){
+ if(!ensureAudio()) return;
+ if(!bgmGain){bgmGain=audioCtx.createGain();bgmGain.gain.value=0.9;bgmGain.connect(audioCtx.destination);}
+ const len=Math.floor(audioCtx.sampleRate*0.03);
+ const buffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<len;i++) data[i]=(Math.random()*2-1)*(1-i/len);
+ const src=audioCtx.createBufferSource(); src.buffer=buffer;
+ const filter=audioCtx.createBiquadFilter(); filter.type="highpass"; filter.frequency.value=6000;
+ const g=audioCtx.createGain(); g.gain.value=0.018;
+ src.connect(filter); filter.connect(g); g.connect(bgmGain); src.start(time);
+}
+function bgmSchedule(){
+ const stepDur=60/132/2;
+ while(bgmNextTime<audioCtx.currentTime+0.16){
+  bgmNote(BGM_MELODY[bgmStep],bgmNextTime,stepDur*0.92,"square",0.032);
+  if(bgmStep%4===0) bgmNote(BGM_BASS[Math.floor(bgmStep/4)%8],bgmNextTime,stepDur*3.6,"triangle",0.055);
+  if(bgmStep%2===1) bgmHat(bgmNextTime);
+  bgmStep=(bgmStep+1)%32;
+  bgmNextTime+=stepDur;
+ }
+}
+function startBgm(){
+ if(bgmOn||!ensureAudio()) return;
+ bgmOn=true; bgmStep=0; bgmNextTime=audioCtx.currentTime+0.06;
+ bgmTimer=setInterval(bgmSchedule,40); bgmSchedule();
+ const btn=document.getElementById("bgmBtn"); if(btn) btn.textContent="背景音乐：开";
+}
+function stopBgm(){
+ bgmOn=false;
+ if(bgmTimer) clearInterval(bgmTimer);
+ bgmTimer=null;
+ const btn=document.getElementById("bgmBtn"); if(btn) btn.textContent="背景音乐：关";
+}
+function toggleBgm(){ if(bgmOn) stopBgm(); else startBgm(); }
+function speak(text,pitch,rate){
+ try{
+  if(!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="zh-CN"; u.pitch=pitch; u.rate=rate; u.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const zhVoices=voices.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf("zh")===0;});
+  const preferred=zhVoices.find(function(v){return /tingting|ting-ting|xiaoxiao|yaoyao|huihui|meijia|sin-ji|female/i.test(v.name);});
+  const zh=preferred||zhVoices[0];
+  if(zh) u.voice=zh;
+  if(bgmGain) bgmGain.gain.value=0.3;
+  u.onend=function(){if(bgmGain) bgmGain.gain.value=0.9;};
+  u.onerror=function(){if(bgmGain) bgmGain.gain.value=0.9;};
+  window.speechSynthesis.speak(u);
+ }catch(e){}
+}
+function playFirstFail(force){
+ const now=Date.now();
+ if(!force&&now-booLock<3500) return;
+ booLock=now;
+ booHeckle();
+ setTimeout(function(){speak("嘘——嘘——！你根本不会英语！第一题就倒下了！ABCD 级荣誉垫底证书，拿好！",0.92,0.97);},950);
+}
+function playResultAudio(level,passed,force){
+ if(passed===0){playFirstFail(force);return;}
+ const L=LEVELS[level-1];
+ if(level<=3){crowdMurmur();setTimeout(function(){speak(L[4],L[5],L[6]);},650);}
+ else if(level<=6){applause(8);setTimeout(function(){speak(L[4],L[5],L[6]);},450);}
+ else if(level<=9){cheer(false);setTimeout(function(){speak(L[4],L[5],L[6]);},550);}
+ else{fireworksSound();cheer(true);setTimeout(function(){speak(L[4],L[5],L[6]);},700);}
+}
+function startGame(){
+ try{if("speechSynthesis" in window) window.speechSynthesis.cancel();}catch(e){}
+ startBgm();
+ const prevUsed=(state.used&&state.used.length===10)?state.used:[[],[],[],[],[],[],[],[],[],[]];
+ const used=prevUsed.map(function(arr){return arr.slice();});
+ const picks=LEVELS.map(function(_,level){
+  let pool=[];
+  for(let i=0;i<BANK[level].length;i++){if(used[level].indexOf(i)===-1) pool.push(i);}
+  if(pool.length===0){
+   used[level]=[];
+   for(let i=0;i<BANK[level].length;i++){if(i!==state.picks[level]) pool.push(i);}
+   if(pool.length===0) pool=[0];
+  }
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  used[level].push(pick);
+  return pick;
+ });
+ setState({screen:"quiz",q:0,passed:0,picked:-1,picks:picks,cert:1,used:used});
+}
+function answer(i){
+ if(state.picked>=0) return;
+ const item=BANK[state.q][state.picks[state.q]].split("|");
+ const ok=i===Number(item[4]);
+ if(ok){
+  soundGood();
+  setState({screen:"quiz",q:state.q,passed:state.q+1,picked:i,picks:state.picks,cert:state.q+1,used:state.used});
+ }else{
+  soundBad();
+  const cert=Math.max(1,state.q);
+  const firstFail=state.q===0;
+  setState({screen:"quiz",q:state.q,passed:state.passed,picked:i,picks:state.picks,cert:cert,used:state.used});
+  if(firstFail) setTimeout(function(){playFirstFail(false);},1250);
+ }
+}
+function nextQ(){
+ setState({screen:"quiz",q:state.q+1,passed:state.passed,picked:-1,picks:state.picks,cert:state.cert,used:state.used});
+}
+function goResult(){
+ playResultAudio(state.cert,state.passed,false);
+ setState({screen:"result",q:state.q,passed:state.passed,picked:state.picked,picks:state.picks,cert:state.cert,used:state.used});
+}
+function confetti(){
+ const colors=["#ff7bac","#37d67a","#3aa7ff","#ffb340","#9b7bff"];
+ let s="";
+ for(let i=0;i<30;i++){s+='<span class="confetti" style="left:'+(i*3.4)+'%;background:'+colors[i%5]+';animation-delay:'+((i%7)*0.06)+'s"></span>';}
+ return s;
+}
+function fireworks(){
+ const centers=[[18,18],[50,10],[82,20],[32,34],[70,36]];
+ const colors=["#ff5d8f","#ffd166","#37d67a","#3aa7ff","#c084fc"];
+ let s="";
+ centers.forEach(function(c,bi){
+  for(let i=0;i<20;i++){
+   const a=i*18; const d=54+((i*13)%42);
+   s+='<span class="firework" style="left:'+c[0]+'%;top:'+c[1]+'%;background:'+colors[(bi+i)%5]+';--a:'+a+'deg;--d:'+d+'px;animation-delay:'+(bi*0.22)+'s"></span>';
+  }
+ });
+ return s;
+}
+function render(){
+ const app=document.getElementById("app");
+ const compact=(state.screen==="result"||state.screen==="fail");
+ app.className=compact?"compact":"";
+ const tw=document.querySelector(".titlewrap"); if(tw) tw.style.display=compact?"none":"";
+ const wr=document.querySelector(".wrap"); if(wr){wr.style.paddingTop=compact?"48px":"64px";wr.style.paddingBottom=compact?"40px":"96px";}
+ const wrap=document.getElementById("wrap");
+ if(state.screen==="start"){
+  wrap.style.background=LEVELS[3][2];
+  app.innerHTML='<div class="card"><div class="mascot">'+mascot("happy")+'</div><div class="intro"><span class="hl">10 道关卡，难度一级比一级高。</span></div><button class="mainbtn" onclick="startGame()">开始闯关</button></div>';
+  return;
+ }
+ if(state.screen==="result"){
+  const L=LEVELS[state.cert-1];
+  wrap.style.background=L[2];
+  const today=new Date().toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric"});
+  let journey="";
+  if(state.passed===10) journey="一路通关十级天梯，连最后一关都拿下了";
+  else if(state.passed===0) journey="第一题就答错了，被当场判定：你根本不会英语";
+  else journey="成功通过 "+LEVELS[state.passed-1][0]+" 挑战，止步于 "+LEVELS[state.passed][0]+" 门前";
+  const comment=state.passed===0?"字母们排队看着你，场面一度非常安静。":L[3];
+  const extra=(state.cert===10?fireworks()+confetti():state.cert>=7?confetti():"");
+  app.innerHTML=extra+'<div class="certificate"><div class="cert-kicker">趣味英语等级证书</div><div class="cert-title">荣誉证书</div><div class="mascot">'+mascot(state.cert<=2?"sad":"happy")+'</div><div class="cert-body">兹证明这位玩家在本趣味测试中，<br>'+journey+'，<br>特授予以下称号：</div><div class="cert-level">'+L[0]+'</div><div><span class="cert-sub">'+L[1]+'</span></div><div class="cert-comment">'+comment+'</div><div class="cert-foot"><div>发证日期：'+today+'<br>发证单位：乖崽崽趣味测试中心<br>本证书纯属开玩笑</div>'+pawStamp()+'</div></div><button class="secondbtn" onclick="playResultAudio(state.cert,state.passed,true)">再听一次配音</button><button class="mainbtn" onclick="startGame()">再闯一次</button>';
+  return;
+ }
+ const q=state.q;
+ const L=LEVELS[q];
+ const item=BANK[q][state.picks[q]].split("|");
+ const optsArr=item.slice(1,4);
+ const ans=Number(item[4]);
+ const picked=state.picked;
+ const answered=picked>=0;
+ const ok=answered&&picked===ans;
+ wrap.style.background=L[2];
+ const blankText=answered?optsArr[picked]:"____";
+ const blankClass=answered?(ok?"blank good":"blank bad"):"blank";
+ const sentence=item[0].replace("___",'<span class="'+blankClass+'">'+blankText+'</span>');
+ let segs="";
+ for(let i=0;i<10;i++){
+  let cls="seg";
+  if(i<state.passed) cls+=" done";
+  else if(i===q) cls+=answered&&!ok?" fail":" now";
+  segs+='<div class="'+cls+'"></div>';
+ }
+ let opts="";
+ optsArr.forEach(function(o,i){
+  let cls="opt";
+  if(answered&&i===ans) cls+=" correct";
+  if(answered&&i===picked&&i!==ans) cls+=" wrong";
+  opts+='<button class="'+cls+'" '+(answered?"disabled":"")+' onclick="answer('+i+')"><span class="letter">'+"ABC"[i]+'</span>'+o+'</button>';
+ });
+ let feedback="";
+ if(answered&&ok&&q<9){
+  feedback='<div class="feedback good">答对啦！已解锁 '+L[0]+' 认证。<br>'+item[5]+'</div><button class="mainbtn" onclick="nextQ()">挑战下一级：'+LEVELS[q+1][0]+'</button>';
+ }else if(answered&&ok&&q===9){
+  feedback='<div class="feedback good">全对通关！牛津词典级拿下了！<br>'+item[5]+'</div><button class="mainbtn" onclick="goResult()">领取牛津词典级证书</button>';
+ }else if(answered&&!ok&&q===0){
+  feedback='<div class="feedback bad"><div class="failbig">你根本不会英语！</div>第一题就倒下了，正确答案是 '+optsArr[ans]+'。<br>'+item[5]+'<br>你的证书等级是 ABCD级（荣誉垫底）。</div><button class="mainbtn" onclick="goResult()">查看我的证书</button>';
+ }else if(answered&&!ok){
+  feedback='<div class="feedback bad">止步于 '+L[0]+' 挑战，正确答案是 '+optsArr[ans]+'。<br>'+item[5]+'<br>你的证书等级是 '+LEVELS[state.cert-1][0]+'。</div><button class="mainbtn" onclick="goResult()">查看我的证书</button>';
+ }
+ const unlockedText=state.passed>0?"已解锁 "+LEVELS[state.passed-1][0]:"尚未解锁等级";
+ app.innerHTML=(ok?confetti():"")+'<div class="card '+(answered?(ok?"bounce":"shake"):"")+'"><div class="toprow"><span class="badge">第 '+(q+1)+' 关 · 挑战 '+L[0]+'</span><span class="unlocked">'+unlockedText+'</span></div><div class="progress">'+segs+'</div><div class="mascot">'+mascot(answered?(ok?"happy":"sad"):"normal")+'</div><div class="qmeta">'+L[1]+' · 答对解锁本级，答错立刻止步</div><div class="sentence">'+sentence+'</div><div class="options">'+opts+'</div>'+feedback+'</div>';
+}
+render();
+</script>
+
+</body>
+</html>
