@@ -334,8 +334,8 @@ function playVoice(key,text,pitch,rate){
    if(voiceAudio){voiceAudio.pause();}
    const a=new Audio(window.VOICE_BASE+key+".mp3");
    voiceAudio=a;
-   a.playbackRate=Math.max(0.85,Math.min(1.25,rate*pitch));
-   try{a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false;}catch(e){}
+   a.playbackRate=Math.max(0.95,Math.min(1.4,rate*1.15));
+   try{a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true;}catch(e){}
    if(bgmGain) bgmGain.gain.value=0.3;
    a.onended=function(){if(bgmGain) bgmGain.gain.value=0.9;};
    a.onerror=function(){if(bgmGain) bgmGain.gain.value=0.9;speak(text,pitch,rate);};
